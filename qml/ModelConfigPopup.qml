@@ -45,8 +45,8 @@ Popup {
 
     // Refresh all TextField texts when pendingParams is replaced on Reset or on open
     onPendingParamsChanged: {
-        if (pendingParams["generate_max_tokens"] !== undefined)
-            fieldMaxTokens.text = pendingParams["generate_max_tokens"].toString()
+        if (pendingParams["max_completion_tokens"] !== undefined)
+            fieldMaxTokens.text = pendingParams["max_completion_tokens"].toString()
         if (pendingParams["temperature"] !== undefined)
             fieldTemperature.text = pendingParams["temperature"].toString()
         if (pendingParams["top_k"] !== undefined)
@@ -103,7 +103,7 @@ Popup {
                         var v = Math.max(1, (parseInt(fieldMaxTokens.text) || 1) - 1)
                         fieldMaxTokens.text = v.toString()
                         var m = Object.assign({}, root.pendingParams)
-                        m["generate_max_tokens"] = v
+                        m["max_completion_tokens"] = v
                         root.pendingParams = m
                     }
                     background: Rectangle {
@@ -129,8 +129,8 @@ Popup {
                     font.pixelSize: root.theme.fontMicro
                     font.family: "Poppins"
                     horizontalAlignment: Text.AlignHCenter
-                    text: root.pendingParams["generate_max_tokens"] !== undefined
-                          ? root.pendingParams["generate_max_tokens"].toString() : ""
+                    text: root.pendingParams["max_completion_tokens"] !== undefined
+                          ? root.pendingParams["max_completion_tokens"].toString() : ""
                     validator: IntValidator { bottom: 1; top: 4096 }
                     inputMethodHints: Qt.ImhDigitsOnly
                     background: Rectangle {
@@ -144,13 +144,13 @@ Popup {
                     onTextEdited: {
                         if (!acceptableInput) return
                         var m = Object.assign({}, root.pendingParams)
-                        m["generate_max_tokens"] = parseInt(text)
+                        m["max_completion_tokens"] = parseInt(text)
                         root.pendingParams = m
                     }
                     onEditingFinished: {
                         if (acceptableInput) {
                             var m = Object.assign({}, root.pendingParams)
-                            m["generate_max_tokens"] = parseInt(text)
+                            m["max_completion_tokens"] = parseInt(text)
                             root.pendingParams = m
                         }
                     }
@@ -166,7 +166,7 @@ Popup {
                         var v = Math.min(4096, (parseInt(fieldMaxTokens.text) || 0) + 1)
                         fieldMaxTokens.text = v.toString()
                         var m = Object.assign({}, root.pendingParams)
-                        m["generate_max_tokens"] = v
+                        m["max_completion_tokens"] = v
                         root.pendingParams = m
                     }
                     background: Rectangle {

@@ -29,7 +29,7 @@ Window {
     // ═══════════════════════════════════════════════════════════════
     // CONFIGURATION
     // ═══════════════════════════════════════════════════════════════
-    readonly property bool cancelSupport: false
+    readonly property bool cancelSupport: true
     readonly property bool configSupport: true
 
     // ═══════════════════════════════════════════════════════════════
@@ -445,8 +445,8 @@ Window {
                         iconSource: "qrc:/images/cancel"
                         iconWidth: 90
                         iconHeight: 30
-                        enabled: false //mySubmitPrompt.processingLLM
-                        visible: false //mySubmitPrompt.cancelSupport && mySubmitPrompt.processingLLM
+                        enabled: mySubmitPrompt.processingLLM
+                        visible: mySubmitPrompt.cancelSupport && mySubmitPrompt.processingLLM
                         opacity: enabled ? 1.0 : 0.3
                         onClicked: mySubmitPrompt.stopLlm()
                     }

@@ -869,7 +869,7 @@ void SubmitPrompt::setLlmParams(const QVariantMap &params) {
   m_llmParams = params;
   emit llmParamsChanged();
   qCDebug(lcSubmitPrompt) << "llm_params updated:"
-    << "generate_max_tokens=" << m_llmParams.value("generate_max_tokens")
+    << "max_completion_tokens=" << m_llmParams.value("max_completion_tokens")
     << "temperature="         << m_llmParams.value("temperature")
     << "top_k="               << m_llmParams.value("top_k")
     << "top_p="               << m_llmParams.value("top_p");
@@ -895,7 +895,7 @@ void SubmitPrompt::loadLlmParamsFromConfig(const QString &configPath) {
   emit llmParamsChanged();
 
   qCDebug(lcSubmitPrompt) << "Loaded llm_params from default config:"
-    << "generate_max_tokens=" << m_llmParams.value("generate_max_tokens")
+    << "max_completion_tokens=" << m_llmParams.value("max_completion_tokens")
     << "temperature="         << m_llmParams.value("temperature")
     << "top_k="               << m_llmParams.value("top_k")
     << "top_p="               << m_llmParams.value("top_p");
@@ -938,10 +938,10 @@ void SubmitPrompt::loadLlmParamsFromModelConfig(const QString &modelName) {
   };
 
   // Map generation_config.json field names to internal llm_params keys.
-  // "max_length" and "max_new_tokens" both map to generate_max_tokens;
+  // "max_length" and "max_new_tokens" both map to max_completion_tokens;
   // prefer max_new_tokens if both are present (more specific).
-  applyInt   ("max_length",         "generate_max_tokens");
-  applyInt   ("max_new_tokens",     "generate_max_tokens");
+  applyInt   ("max_length",         "max_completion_tokens");
+  applyInt   ("max_new_tokens",     "max_completion_tokens");
   applyDouble("temperature",        "temperature");
   applyInt   ("top_k",              "top_k");
   applyDouble("top_p",              "top_p");
@@ -953,7 +953,7 @@ void SubmitPrompt::loadLlmParamsFromModelConfig(const QString &modelName) {
   emit llmParamsChanged();
 
   qCDebug(lcSubmitPrompt) << "Loaded generation_config.json for" << modelName
-    << "generate_max_tokens=" << m_llmParams.value("generate_max_tokens")
+    << "max_completion_tokens=" << m_llmParams.value("max_completion_tokens")
     << "temperature="         << m_llmParams.value("temperature")
     << "top_k="               << m_llmParams.value("top_k")
     << "top_p="               << m_llmParams.value("top_p");

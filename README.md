@@ -11,6 +11,27 @@
 Experience real-time AI assistance at the edge with **Ara240**, powered by NXP’s **LLM Edge Studio**. This solution enables interactive, text-based conversations driven by advanced generative AI. By running *Large Language Models* (LLMs) locally on the NXP **Ara240** *Discrete Neural Processing Unit* (DNPU), it delivers seamless, high-performance conversational interaction without relying on the cloud.
 Designed to showcase the performance, scalability, and responsiveness of the **Ara240** architecture, this solution demonstrates the power of localized intelligence by executing LLM workloads directly at the edge, eliminating cloud dependency and drastically reducing latency. The result is secure, real-time conversational AI engineered for next-generation smart kiosks, industrial control interfaces, and intelligent edge systems.
 
+## Key Features
+
+- User-friendly GUI for model selection and prompt submission
+- Real-time streaming token responses via Server-Sent Events (SSE)
+- Integration with eIQ AAF connector for HTTP-based communication
+- Support for Qwen2.5 models (7B-Instruct and Coder-1.5B)
+- Model loading/unloading with progress tracking
+- Endpoint support: Configurable backend endpoints for flexible deployment
+- Automatic model download: Models fetched directly from NXP Hugging Face repository
+- GoPoint launcher: Dedicated launcher integration for GoPoint
+- Model loading progress: Animated progress bar with time estimation per model
+- Model configuration parameters: Configurable llm_params injected per request via model configuration dialog
+
+## Target Applications
+
+- Smart kiosks with conversational AI
+- Industrial control interfaces
+- Intelligent edge systems
+- Local AI assistants
+- Edge-based chatbots
+
 ## Table of Contents
 1. [Software](#step1)
 2. [Hardware](#step2)
@@ -52,7 +73,6 @@ The LLM output is streamed back to the user, along the same path in reverse unti
 | [FRDM i.MX 8M Plus](https://www.nxp.com/design/design-center/development-boards-and-designs/FRDM-IMX8MPLUS) |     ✅     |
 | [FRDM i.MX 95](https://www.nxp.com/design/design-center/development-boards-and-designs/FRDM-IMX95)          |     ✅     |
 | [FRDM i.MX 95 PRO](https://www.nxp.com/design/design-center/development-boards-and-designs/FRDM-IMX95-PRO)  |     ✅     |
-
 
 ### 2.2 Required hardware 
 
@@ -99,7 +119,6 @@ This application is already available in NXP's [GoPoint for i.MX Applications Pr
 8. Download the available models inside the **LLM Edge Studio** Interface.
 8. Once a model download is completed, you can load it by clicking the *Load* button.
 9. Now the application is ready and you can begin a conversation with the LLM by writting your queries in the text area and pressing the *submit* button.
-
 
 ## 4. Results<a name="step4"></a>
 The figure below shows **LLM Edge Studio's** Interface with an answer provided to a user question.
@@ -148,7 +167,6 @@ LLM generation parameters can be adjusted at any time without reloading the mode
 - **Text field** — you can type a value directly or use `[<]` / `[>]` stepper buttons to increment or decrement the value.
 - **Reset** — restores all fields to the default values for the currently selected model. Defaults are read from `server_config.json` at startup and overlaid with per-model values from `generation_config.json` when a model is selected. When a model is ejected, the parameters return to the global `server_config.json` baseline.
 - **Apply** — commits the current values to the backend. The button is disabled until all four fields contain valid values. Changes will take effect on the next prompt submission.
-
 
 ## 5. FAQs<a name="step5"></a>
 
@@ -210,7 +228,9 @@ Questions regarding the content/correctness of this example can be entered as Is
 | Version | Description / Update                           | Date                        |
 |:-------:|------------------------------------------------|----------------------------:|
 | 1.0     | Initial release on Application Code Hub        | September 29<sup>th</sup> 2026 |
+| 1.3.0   | Q4'2026 release. Refer to CHANGELOG.md for details. | November 20<sup>th</sup>  2026 |
 
 ## Licensing
 
 This repository is licensed under the [LA_OPT_Online Code Hosting NXP_Software_License](./LICENSE.txt) license.
+

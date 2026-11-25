@@ -471,8 +471,8 @@ QJsonObject AAFConnector::createTextPayload(const QString &prompt) const {
   payload[JSON_KEY_STREAM] = true;
 
   // Inject user-configurable llm_params into the request payload
-  if (m_llmParams.contains("generate_max_tokens"))
-    payload["max_tokens"] = m_llmParams.value("generate_max_tokens").toInt();
+  if (m_llmParams.contains("max_completion_tokens"))
+    payload["max_tokens"] = m_llmParams.value("max_completion_tokens").toInt();
   if (m_llmParams.contains("temperature"))
     payload["temperature"] = m_llmParams.value("temperature").toDouble();
   if (m_llmParams.contains("top_k"))
